@@ -17,20 +17,31 @@ async function jump(page: Page, selector: string) {
   }, selector);
 }
 
-test('capture screenshots', async ({ page }) => {
+async function begin(page: Page) {
   await page.goto('/');
   await page.getByRole('button', { name: /continue silent/i }).click({ timeout: 20_000 });
+  await page.mouse.move(1000, 80);
   await page.waitForTimeout(1800);
+}
+
+test('capture desktop screenshots', async ({ page }) => {
+  await begin(page);
   for (const s of shots) {
     await jump(page, s.selector);
     await page.waitForTimeout(s.settle);
     await page.screenshot({ path: `docs/screenshots/${s.name}.png` });
   }
+});
 
-  await page.setViewportSize({ width: 390, height: 844 });
-  for (const s of shots.slice(0, 3)) {
-    await jump(page, s.selector);
-    await page.waitForTimeout(1000);
-    await page.screenshot({ path: `docs/screenshots/mobile-${s.name}.png` });
-  }
+test.describe('mobile', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  test('capture mobile screenshots', async ({ page }) => {
+    await begin(page);
+    for (const s of shots.slice(0, 5)) {
+      await jump(page, s.selector);
+      await page.waitForTimeout(1000);
+      await page.screenshot({ path: `docs/screenshots/mobile-${s.name}.png` });
+    }
+  });
 });
