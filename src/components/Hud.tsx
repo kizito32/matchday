@@ -47,7 +47,7 @@ export function Toast() {
   const { toast } = useGame();
   return (
     <div className="toast-wrap" aria-live="polite">
-      <AnimatePresence>
+      <AnimatePresence mode="wait">
         {toast && (
           <motion.div
             key={toast.id}

@@ -32,12 +32,14 @@ export function Tactics() {
     <section id="tactics" ref={ref} className="tactics" data-theme="football">
       <div className="tactics-head">
         <p className="mono section-tag">02 / THE TACTICS BOARD</p>
-        <h2>
-          STARTING <em>XI</em>
-        </h2>
-        <p className="lede">
-          The tools I trust, lined up 4-3-3. Hover or tap a player to see what they do for the team. Then take a penalty.
-        </p>
+        <div className="head-row">
+          <h2>
+            STARTING <em>XI</em>
+          </h2>
+          <p className="lede">
+            The tools I trust, lined up 4-3-3. Hover or tap a player to see what they do for the team. Then take a penalty.
+          </p>
+        </div>
       </div>
 
       <div className="board">

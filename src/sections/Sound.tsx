@@ -69,14 +69,16 @@ export function Sound() {
     <section id="sound" className="sound" data-theme="music">
       <div className="sound-head">
         <p className="mono section-tag">01 / THE SOUND BOOTH</p>
-        <h2>
-          MAKE SOME
-          <br />
-          <em>NOISE</em>
-        </h2>
-        <p className="lede">
-          A 16-step drum machine built from raw oscillators and noise. Click the squares, hit play, change the tempo. Start from a groove you know.
-        </p>
+        <div className="head-row">
+          <h2>
+            MAKE SOME
+            <br />
+            <em>NOISE</em>
+          </h2>
+          <p className="lede">
+            A 16-step drum machine built from raw oscillators and noise. Click the squares, hit play, change the tempo. Start from a groove you know.
+          </p>
+        </div>
       </div>
 
       <div className="sound-stage">

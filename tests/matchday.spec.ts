@@ -37,7 +37,7 @@ test('loads, starts and renders every section without errors', async ({ page }) 
 test('pressing start unlocks the first achievement', async ({ page }) => {
   await open(page);
   await start(page);
-  await expect(page.locator('.toast')).toContainText('Insert Coin');
+  await expect(page.locator('.toast', { hasText: 'Insert Coin' })).toBeVisible();
 });
 
 test('drum machine toggles steps and plays', async ({ page }) => {
@@ -49,11 +49,11 @@ test('drum machine toggles steps and plays', async ({ page }) => {
   await step.click();
   await expect(step).toHaveAttribute('aria-pressed', 'true');
 
-  await page.getByRole('button', { name: 'Play' }).click();
-  await expect(page.getByRole('button', { name: 'Stop' })).toBeVisible();
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Stop', exact: true })).toBeVisible();
   await expect(page.locator('.step.now').first()).toBeVisible({ timeout: 5_000 });
-  await page.getByRole('button', { name: 'Stop' }).click();
-  await expect(page.getByRole('button', { name: 'Play' })).toBeVisible();
+  await page.getByRole('button', { name: 'Stop', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -85,7 +85,7 @@ test('the konami code unlocks a secret', async ({ page }) => {
   for (const k of ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']) {
     await page.keyboard.press(k);
   }
-  await expect(page.locator('.toast')).toContainText('Old School');
+  await expect(page.locator('.toast', { hasText: 'Old School' })).toBeVisible();
 });
 
 test('reaching the footer unlocks Final Whistle and raises the level', async ({ page }) => {
@@ -94,6 +94,6 @@ test('reaching the footer unlocks Final Whistle and raises the level', async ({ 
   const before = Number(await page.getByTestId('level').textContent());
   await jump(page, '#full-time');
   await page.waitForTimeout(800);
-  await expect(page.locator('.toast')).toContainText('Final Whistle');
+  await expect(page.locator('.toast', { hasText: 'Final Whistle' })).toBeVisible();
   expect(Number(await page.getByTestId('level').textContent())).toBeGreaterThan(before);
 });

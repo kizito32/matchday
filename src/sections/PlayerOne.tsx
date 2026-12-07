@@ -16,9 +16,12 @@ export function PlayerOne() {
       <div className="crt" aria-hidden="true" />
       <div className="p1-head">
         <p className="mono section-tag">03 / PLAYER SELECT</p>
-        <h2>
-          PLAYER <em>ONE</em>
-        </h2>
+        <div className="head-row">
+          <h2>
+            PLAYER <em>ONE</em>
+          </h2>
+          <p className="lede">Stats, a level, and a trophy cabinet. Four trophies are real. The rest are hidden in this page.</p>
+        </div>
       </div>
 
       <div className="p1-grid">
