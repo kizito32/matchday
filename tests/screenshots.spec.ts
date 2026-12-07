@@ -19,7 +19,7 @@ async function jump(page: Page, selector: string) {
 async function begin(page: Page) {
   await page.goto('/');
   await page.getByRole('button', { name: /continue silent/i }).click({ timeout: 20_000 });
-  await page.mouse.move(1000, 80);
+  await page.mouse.move(1435, 895);
   await page.waitForTimeout(1800);
 }
 
