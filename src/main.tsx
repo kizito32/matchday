@@ -1,10 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource/big-shoulders-display/800.css';
-import '@fontsource/big-shoulders-display/900.css';
+import '@fontsource/big-shoulders-display/800';
+import '@fontsource/big-shoulders-display/900';
 import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/700.css';
+import '@fontsource/jetbrains-mono/400';
+import '@fontsource/jetbrains-mono/700';
 import './styles.css';
 import App from './App';
 
