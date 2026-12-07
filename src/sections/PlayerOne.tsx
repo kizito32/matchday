@@ -15,7 +15,7 @@ export function PlayerOne() {
     <section id="player-one" ref={ref} className="player-one" data-theme="gaming">
       <div className="crt" aria-hidden="true" />
       <div className="p1-head">
-        <p className="mono section-tag">03 / PLAYER SELECT</p>
+        <p className="mono section-tag">02 / PLAYER SELECT</p>
         <div className="head-row">
           <h2>
             PLAYER <em>ONE</em>

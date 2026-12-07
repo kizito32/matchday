@@ -1,6 +1,4 @@
-// Everything you hear on the page is synthesised here with the Web Audio API. No sound files.
-
-type Grid = boolean[][];
+// Every sound on the page is synthesised here with the Web Audio API. No sound files.
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
@@ -14,7 +12,7 @@ function makeNoise(c: AudioContext): AudioBuffer {
   return buf;
 }
 
-export function getCtx(): AudioContext | null {
+function getCtx(): AudioContext | null {
   if (typeof window === 'undefined') return null;
   if (!ctx) {
     const AC =
@@ -33,6 +31,7 @@ export function getCtx(): AudioContext | null {
 
 export function setMuted(m: boolean): void {
   muted = m;
+  if (!m) getCtx();
   if (ctx && master) master.gain.setTargetAtTime(m ? 0 : 0.8, ctx.currentTime, 0.02);
 }
 
@@ -50,101 +49,23 @@ function tone(c: AudioContext, t: number, type: OscillatorType, f0: number, f1: 
   o.stop(t + dur + 0.05);
 }
 
-function noise(c: AudioContext, t: number, dur: number, filter: BiquadFilterType, freq: number, vol: number) {
-  const s = c.createBufferSource();
-  s.buffer = noiseBuf;
-  const f = c.createBiquadFilter();
-  f.type = filter;
-  f.frequency.value = freq;
-  const g = c.createGain();
-  g.gain.setValueAtTime(vol, t);
-  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-  s.connect(f);
-  f.connect(g);
-  g.connect(master!);
-  s.start(t);
-  s.stop(t + dur + 0.05);
-}
-
-type Voice = (c: AudioContext, t: number, step: number) => void;
-
-const voices: Voice[] = [
-  (c, t) => tone(c, t, 'sine', 160, 42, 0.35, 1),
-  (c, t) => {
-    noise(c, t, 0.16, 'bandpass', 1800, 0.55);
-    tone(c, t, 'triangle', 200, 120, 0.12, 0.4);
-  },
-  (c, t) => noise(c, t, 0.05, 'highpass', 8000, 0.28),
-  (c, t, step) => {
-    const root = step < 8 ? 55 : 65.4;
-    tone(c, t, 'sine', root * 1.6, root, 0.28, 0.85);
-  },
-];
-
-export class Sequencer {
-  private timer: number | undefined;
-  private step = 0;
-  private next = 0;
-  private running = false;
-
-  constructor(
-    private getGrid: () => Grid,
-    private getBpm: () => number,
-    private onStep: (s: number) => void,
-  ) {}
-
-  start(): boolean {
-    const c = getCtx();
-    if (!c) return false;
-    this.step = 0;
-    this.next = c.currentTime + 0.06;
-    this.running = true;
-    this.timer = window.setInterval(() => this.tick(), 25);
-    return true;
-  }
-
-  stop(): void {
-    this.running = false;
-    window.clearInterval(this.timer);
-    this.onStep(-1);
-  }
-
-  private tick(): void {
-    const c = getCtx();
-    if (!c) return;
-    while (this.next < c.currentTime + 0.12) {
-      this.schedule(c, this.step, this.next);
-      this.next += 60 / this.getBpm() / 4;
-      this.step = (this.step + 1) % 16;
-    }
-  }
-
-  private schedule(c: AudioContext, step: number, t: number): void {
-    const grid = this.getGrid();
-    voices.forEach((voice, row) => {
-      if (grid[row]?.[step]) voice(c, t, step);
-    });
-    window.setTimeout(() => {
-      if (this.running) this.onStep(step);
-    }, Math.max(0, (t - c.currentTime) * 1000));
-  }
-}
-
 export function blip(freq = 660, dur = 0.06, type: OscillatorType = 'square', vol = 0.12): void {
+  if (muted) return;
   const c = getCtx();
-  if (!c || muted) return;
-  tone(c, c.currentTime, type, freq, freq, dur, vol);
+  if (c) tone(c, c.currentTime, type, freq, freq, dur, vol);
 }
 
 export function chime(): void {
+  if (muted) return;
   const c = getCtx();
-  if (!c || muted) return;
+  if (!c) return;
   [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(c, c.currentTime + i * 0.08, 'triangle', f, f, 0.22, 0.2));
 }
 
 export function whistle(): void {
+  if (muted) return;
   const c = getCtx();
-  if (!c || muted) return;
+  if (!c) return;
   const t = c.currentTime;
   const o = c.createOscillator();
   const lfo = c.createOscillator();
@@ -168,8 +89,9 @@ export function whistle(): void {
 }
 
 export function roar(): void {
+  if (muted) return;
   const c = getCtx();
-  if (!c || muted) return;
+  if (!c) return;
   const t = c.currentTime;
   const s = c.createBufferSource();
   s.buffer = noiseBuf;
@@ -189,7 +111,7 @@ export function roar(): void {
 }
 
 export function thud(): void {
+  if (muted) return;
   const c = getCtx();
-  if (!c || muted) return;
-  tone(c, c.currentTime, 'sine', 120, 40, 0.25, 0.8);
+  if (c) tone(c, c.currentTime, 'sine', 120, 40, 0.25, 0.8);
 }

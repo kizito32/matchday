@@ -28,7 +28,7 @@ test('loads, starts and renders every section without errors', async ({ page }) 
   const errors = await open(page);
   await expect(page.locator('.loader-count')).toBeVisible();
   await start(page);
-  for (const id of ['#sound', '#tactics', '#player-one', '#full-time']) {
+  for (const id of ['#tactics', '#player-one', '#full-time']) {
     await expect(page.locator(id)).toHaveCount(1);
   }
   expect(errors).toEqual([]);
@@ -38,23 +38,6 @@ test('pressing start unlocks the first achievement', async ({ page }) => {
   await open(page);
   await start(page);
   await expect(page.locator('.toast', { hasText: 'Insert Coin' })).toBeVisible();
-});
-
-test('drum machine toggles steps and plays', async ({ page }) => {
-  const errors = await open(page);
-  await start(page);
-  await jump(page, '#sound');
-  const step = page.getByRole('button', { name: 'KICK step 2' });
-  await expect(step).toHaveAttribute('aria-pressed', 'false');
-  await step.click();
-  await expect(step).toHaveAttribute('aria-pressed', 'true');
-
-  await page.getByRole('button', { name: 'Play', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Stop', exact: true })).toBeVisible();
-  await expect(page.locator('.step.now').first()).toBeVisible({ timeout: 5_000 });
-  await page.getByRole('button', { name: 'Stop', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible();
-  expect(errors).toEqual([]);
 });
 
 test('tactics board shows the hovered player', async ({ page }) => {

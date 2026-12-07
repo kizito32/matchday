@@ -15,7 +15,6 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'module', kind: 'career', title: 'Module Master', text: 'Terraform Azure Service Bus module, v1.0.0, 46 tests.' },
   { id: 'ship', kind: 'career', title: 'Ship It', text: 'Portfolio live on GitHub Pages.' },
   { id: 'press-start', kind: 'secret', title: 'Insert Coin', text: 'Pressed start.', hint: 'Press start on the loading screen.' },
-  { id: 'loop', kind: 'secret', title: 'On Beat', text: 'Played a beat in the sound booth.', hint: 'Make some noise.' },
   { id: 'tactician', kind: 'secret', title: 'The Gaffer', text: 'Inspected a player on the tactics board.', hint: 'Check the lineup.' },
   { id: 'goal', kind: 'secret', title: 'Back of the Net', text: 'Scored a penalty.', hint: 'Take a penalty.' },
   { id: 'king', kind: 'secret', title: 'Penalty King', text: 'Scored all five penalties.', hint: 'Five from five.' },
@@ -49,21 +48,6 @@ export const PLAYERS: Player[] = [
   { no: 11, role: 'LW', skill: 'Applied AI', note: 'Using AI to build faster, and building tests for software that uses AI.', x: 800, y: 105 },
 ];
 
-export interface Preset {
-  name: string;
-  bpm: number;
-  // Rows: kick, snare, hat, bass. 16 steps each. x = on.
-  grid: [string, string, string, string];
-}
-
-export const PRESETS: Preset[] = [
-  { name: 'AMAPIANO', bpm: 112, grid: ['x...x...x...x...', '....x.......x..x', '..x...x...x...x.', 'x..x..x...x..x..'] },
-  { name: 'HOUSE', bpm: 124, grid: ['x...x...x...x...', '....x.......x...', '..x...x...x...x.', '..x...x...x...x.'] },
-  { name: 'BOOM BAP', bpm: 90, grid: ['x.....x...x.....', '....x.......x...', 'x.x.x.x.x.x.x.x.', 'x.....x.........'] },
-];
-
-export const TRACKS = ['KICK', 'SNARE', 'HAT', 'BASS'] as const;
-
 // Self-rated and just for fun. Edit freely.
 export const ATTRS: { name: string; value: number }[] = [
   { name: 'Test Automation', value: 92 },
@@ -80,4 +64,4 @@ export const LINKS = [
   { label: 'Terraform module', href: 'https://github.com/Kizito32/terraform-azurerm-service-bus', note: 'Azure Service Bus' },
 ];
 
-export const MARQUEE = ['MUSIC', 'FOOTBALL', 'GAMING', 'CODE', 'JOBURG', 'NO. 10'];
+export const MARQUEE = ['FOOTBALL', 'GAMING', 'CODE', 'JOBURG', 'NO. 10'];

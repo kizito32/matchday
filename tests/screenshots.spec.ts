@@ -3,7 +3,6 @@ import { test, type Page } from '@playwright/test';
 // Captures the README screenshots. Runs in CI and is uploaded as an artifact.
 const shots: { name: string; selector: string; settle: number }[] = [
   { name: 'hero', selector: '#top', settle: 2200 },
-  { name: 'sound', selector: '#sound', settle: 1200 },
   { name: 'tactics', selector: '#tactics', settle: 1200 },
   { name: 'penalty', selector: '.penalty', settle: 1200 },
   { name: 'player-one', selector: '#player-one', settle: 1500 },

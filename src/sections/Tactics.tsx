@@ -31,7 +31,7 @@ export function Tactics() {
   return (
     <section id="tactics" ref={ref} className="tactics" data-theme="football">
       <div className="tactics-head">
-        <p className="mono section-tag">02 / THE TACTICS BOARD</p>
+        <p className="mono section-tag">01 / THE TACTICS BOARD</p>
         <div className="head-row">
           <h2>
             STARTING <em>XI</em>

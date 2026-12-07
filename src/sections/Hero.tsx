@@ -73,7 +73,7 @@ export function Hero({ ready }: { ready: boolean }) {
           animate={ready ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 1.1, duration: 0.9 }}
         >
-          This is a playground, not a CV. Make a beat, take a penalty, level up. The sound is all synthesised in your browser. Scroll.
+          This is a playground, not a CV. Pick a lineup, take a penalty, level up. Football, gaming and a bit of code. Scroll.
         </motion.p>
       </div>
       <Marquee />

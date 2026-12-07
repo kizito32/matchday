@@ -5,7 +5,6 @@ import { ACHIEVEMENTS } from '../data';
 import { blip } from '../audio';
 
 const NAV = [
-  { href: '#sound', label: 'SOUND' },
   { href: '#tactics', label: 'TACTICS' },
   { href: '#player-one', label: 'PLAYER ONE' },
 ];

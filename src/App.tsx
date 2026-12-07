@@ -6,7 +6,6 @@ import { Loader } from './components/Loader';
 import { Cursor } from './components/Cursor';
 import { Hud, Toast } from './components/Hud';
 import { Hero } from './sections/Hero';
-import { Sound } from './sections/Sound';
 import { Tactics } from './sections/Tactics';
 import { PlayerOne } from './sections/PlayerOne';
 import { FullTime } from './sections/FullTime';
@@ -32,7 +31,6 @@ function Shell() {
       <Hud />
       <main>
         <Hero ready={ready} />
-        <Sound />
         <Tactics />
         <PlayerOne />
       </main>
