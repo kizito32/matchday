@@ -245,10 +245,12 @@ h2 em { font-style: normal; -webkit-text-stroke: 2px currentColor; color: transp
 .fulltime { padding: clamp(80px, 12vw, 160px) 0 0; overflow: hidden; }
 .fulltime > :not(.marquee) { margin-left: var(--pad); margin-right: var(--pad); }
 .fulltime h2 { font-size: clamp(6rem, 26vw, 30rem); line-height: 0.86; }
-.scoreboard { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 2.4rem; font-size: 0.9rem; }
+.scoreboard { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 0.9rem; }
 .scoreboard b { font-family: var(--display); font-weight: 900; font-size: 4rem; line-height: 1; padding: 0 14px; background: var(--ink); color: var(--bone); }
 .scoreboard i { font-style: normal; font-size: 2rem; }
-.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 3rem; margin-bottom: 4rem; }
+.ft-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: end; margin-bottom: 4rem; }
+.ft-side { display: grid; gap: 2rem; padding-bottom: 1.2rem; }
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
 .links a { position: relative; display: grid; gap: 2px; padding: 20px 22px; border: 2px solid var(--ink); border-radius: 18px; transition: background 0.25s, color 0.25s, transform 0.25s; }
 .links a span { font-family: var(--display); font-weight: 900; font-size: 2.2rem; line-height: 1; text-transform: uppercase; }
 .links a i { position: absolute; right: 18px; top: 14px; font-style: normal; font-size: 1.6rem; transition: transform 0.25s; }
@@ -266,7 +268,7 @@ body.glitch { animation: glitch 0.18s steps(2) 10; }
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .hud-nav { display: none; }
-  .sound-stage, .board, .penalty, .p1-grid, .head-row { grid-template-columns: 1fr; }
+  .sound-stage, .board, .penalty, .p1-grid, .head-row, .ft-grid { grid-template-columns: 1fr; }
   .head-row .lede { margin: 1.4rem 0 0; }
   .card { position: static; }
   .machine { box-shadow: 8px 8px 0 var(--bone); }
