@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "A scroll-driven playground about music, football and gaming. Built for fun.",
+  "description": "A scroll-driven playground about football and gaming. Built for fun.",
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
